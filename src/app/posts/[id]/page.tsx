@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
-import { posts } from "@/data/posts";
+import { getAllPosts, getPost } from "@/data/queries";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+    const posts = await getAllPosts();
     return posts.map((post) => ({
         id: String(post.id),
     }));
@@ -12,7 +13,7 @@ export default async function Post({ params }: { params: Promise<{ id: string }>
     if (!Number.isInteger(id)) {
         notFound();
     }
-    const post = posts.find((post) => post.id === id);
+    const post = await getPost(id);
     if (!post) {
         notFound();
     }
