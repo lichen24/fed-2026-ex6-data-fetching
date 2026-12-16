@@ -1,10 +1,5 @@
 import { createClient } from "@libsql/client";
-
-type Post = {
-  id: number;
-  title: string;
-  description: string;
-};
+import { postSchema, postsSchema } from "./schema";
 
 export async function getAllPosts() {
   const client = createClient({ url: process.env.DB_URL ?? "" });
@@ -12,7 +7,7 @@ export async function getAllPosts() {
     "SELECT id, title, description FROM posts",
   );
   client.close();
-  return data.rows as unknown as Post[];
+  return postsSchema.parse(data.rows);
 }
 
 export async function getFilteredPosts(criteria: string) {
@@ -22,7 +17,7 @@ export async function getFilteredPosts(criteria: string) {
     args: [`%${criteria}%`],
   });
   client.close();
-  return data.rows as unknown as Post[];
+  return postsSchema.parse(data.rows);
 }
 
 export async function getPost(id: number) {
@@ -35,5 +30,5 @@ export async function getPost(id: number) {
   if (data.rows.length === 0) {
     return undefined;
   }
-  return data.rows[0] as unknown as Post;
+  return postSchema.parse(data.rows[0]);
 }
