@@ -160,3 +160,35 @@ input {
     background-color: hsl(215, 15%, 95%);
   }
 }
+
+div[role="alert"],
+span[role="alert"] {
+  color: #b91c1c;
+}
+span[role="alert"].success {
+  color: #1d4ed8;
+}
+div[role="alert"] h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+div[role="alert"] p {
+  margin-bottom: 0.5rem;
+}
+main .actions {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #6b7280;
+  background-color: #fff;
+  color: #4b5563;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
