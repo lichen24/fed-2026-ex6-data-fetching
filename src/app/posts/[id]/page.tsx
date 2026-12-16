@@ -1,25 +1,30 @@
 import { notFound } from "next/navigation";
-import { getAllPosts, getPost } from "@/data/queries";
+import { Suspense } from "react";
+import { Loading } from "@/components/Loading";
+import { PostDetail } from "@/components/PostDetail";
+import { getAllPosts } from "@/data/queries";
+
+type Params = Promise<{ id: string }>;
 
 export async function generateStaticParams() {
-    const posts = await getAllPosts();
-    return posts.map((post) => ({
-        id: String(post.id),
-    }));
+	const posts = await getAllPosts();
+	return posts.map((post) => ({ id: String(post.id) }));
 }
 
-export default async function Post({ params }: { params: Promise<{ id: string }> }) {
-    const id = Number((await params).id);
-    if (!Number.isInteger(id)) {
-        notFound();
-    }
-    const post = await getPost(id);
-    if (!post) {
-        notFound();
-    }
+export default function Post({ params }: { params: Params }) {
+	return (
+		<main>
+			<Suspense fallback={<Loading />}>
+				<PostContent params={params} />
+			</Suspense>
+		</main>
+	);
+}
 
-    return <main>
-        <h2>{post.title}</h2>
-        <p>{post.description}</p>
-    </main>;
+async function PostContent({ params }: { params: Params }) {
+	const id = Number((await params).id);
+	if (!Number.isInteger(id)) {
+		notFound();
+	}
+	return <PostDetail id={id} />;
 }
