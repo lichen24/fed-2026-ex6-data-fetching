@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Loading } from "@/components/Loading";
 import { PostDetail } from "@/components/PostDetail";
 import { getAllPosts } from "@/data/queries";
@@ -27,9 +26,5 @@ async function PostContent({ params }: { params: Params }) {
 	if (!Number.isInteger(id)) {
 		notFound();
 	}
-	return (
-		<ErrorBoundary>
-			<PostDetail id={id} />
-		</ErrorBoundary>
-	);
+	return <PostDetail id={id} />;
 }

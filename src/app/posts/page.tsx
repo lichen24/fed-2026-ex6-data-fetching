@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Loading } from "@/components/Loading";
 import { NewPost } from "@/components/NewPost";
 import { PostList } from "@/components/PostList";
@@ -40,11 +39,7 @@ async function PostsContent({ searchParams }: { searchParams: SearchParams }) {
 		<>
 			<h2>{resolvedHeading}</h2>
 			<NewPost />
-			<Suspense key={normalizedCriteria} fallback={<Loading />}>
-				<ErrorBoundary>
-					<PostList criteria={normalizedCriteria} />
-				</ErrorBoundary>
-			</Suspense>
+			<PostList criteria={normalizedCriteria} />
 		</>
 	);
 }
